@@ -1,0 +1,687 @@
+/* =========================================================
+   admin.css - অ্যাডমিন প্যানেলের স্টাইল
+   (কালার ও বেসিক স্টাইল style.css আর auth.css থেকে আসে)
+   ========================================================= */
+
+.admin-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 16px 60px;
+}
+
+.admin-right {
+  display: flex;
+  gap: 8px;
+}
+
+/* লগইন বক্স মাঝখানে */
+.admin-login {
+  max-width: 420px;
+  margin: 40px auto 0;
+}
+
+/* ---------------- ট্যাব বাটন ---------------- */
+
+.tabs-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 18px;
+  padding-bottom: 4px;
+}
+
+.tab-btn {
+  flex-shrink: 0;
+  border: 1.5px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 99px;
+  padding: 8px 18px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.tab-btn:hover {
+  background: var(--primary-soft);
+}
+
+.tab-btn.on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+}
+
+.tab-panel {
+  animation: fadeDown .3s ease;
+}
+
+/* ---------------- কার্ড ---------------- */
+
+.admin-main .card {
+  margin-bottom: 18px;
+}
+
+.admin-main .card h3 {
+  font-size: 1.02rem;
+  margin-bottom: 14px;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.card-head h3 {
+  margin: 0;
+}
+
+/* ---------------- পরিসংখ্যানের কার্ড ---------------- */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.stat .ic {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.stat.gold .ic {
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+}
+
+.stat .num {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat .lbl {
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.chart-grid .wide {
+  grid-column: 1 / -1;
+}
+
+.chart-grid .card {
+  margin-bottom: 0;
+}
+
+/* ---------------- আনুভূমিক বার চার্ট ---------------- */
+
+.bars {
+  display: grid;
+  gap: 10px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 78px;
+  gap: 10px;
+  align-items: center;
+  font-size: .88rem;
+}
+
+.bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track {
+  height: 12px;
+  border-radius: 99px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0;
+  background: var(--primary);
+  border-radius: 99px;
+  transition: width .6s ease;
+}
+
+.bar-fill.gold {
+  background: var(--gold);
+}
+
+.bar-value {
+  text-align: right;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: .9rem;
+  margin: 0;
+}
+
+/* ---------------- শেষ ৭ দিনের চার্ট ---------------- */
+
+.daily {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  align-items: end;
+  height: 190px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+  gap: 4px;
+  font-size: .8rem;
+}
+
+.day .v {
+  font-weight: 600;
+}
+
+.day .col {
+  width: 100%;
+  max-width: 46px;
+  min-height: 3px;
+  background: var(--primary);
+  border-radius: 8px 8px 0 0;
+  transition: height .6s ease;
+}
+
+.day.today .col {
+  background: var(--gold);
+}
+
+.day .d {
+  color: var(--muted);
+}
+
+/* ---------------- ফিল্টার বার ---------------- */
+
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.toolbar .tool-search {
+  grid-column: 1 / -1;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.toolbar-actions .count {
+  margin-right: auto;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* ---------------- টেবিল ---------------- */
+
+.admin-table {
+  min-width: 940px;
+}
+
+.admin-table td {
+  vertical-align: middle;
+}
+
+.admin-table .id {
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.admin-table tbody tr:hover {
+  background: var(--field);
+}
+
+.pill {
+  display: inline-block;
+  border-radius: 99px;
+  padding: 1px 10px;
+  font-size: .78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill.sent {
+  background: #dcf3e4;
+  color: #166534;
+}
+
+.pill.pending {
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+}
+
+.pill.failed {
+  background: #fde2e1;
+  color: #9b1c1c;
+}
+
+.pill.skipped {
+  background: var(--track);
+  color: var(--muted);
+}
+
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.btn[disabled] {
+  animation: none;
+}
+
+.btn-danger {
+  background: #c2342f;
+  border-color: #c2342f;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #a82824;
+  border-color: #a82824;
+  box-shadow: 0 6px 14px rgba(194, 52, 47, .25);
+}
+
+/* ---------------- সেটিংস ---------------- */
+
+#settingsForm {
+  max-width: 560px;
+}
+
+.switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  font-weight: 400;
+  font-size: .95rem;
+  cursor: pointer;
+  margin: 0;
+}
+
+.switch-row small {
+  color: var(--muted);
+}
+
+/* চালু-বন্ধের সুইচ */
+.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 52px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 99px;
+  border: 0;
+  background: #c9d6cd;
+  position: relative;
+  cursor: pointer;
+  transition: background .2s;
+  padding: 0;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left .2s;
+}
+
+.switch:checked {
+  background: var(--primary);
+}
+
+.switch:checked::after {
+  left: 27px;
+}
+
+.activity {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.activity li {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 10px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: .88rem;
+}
+
+.activity .time {
+  color: var(--muted);
+}
+
+/* ---------------- পপআপ ---------------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(30, 58, 47, .35);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 12px;
+  overflow-y: auto;
+}
+
+.modal-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 640px;
+  padding: 20px;
+  animation: rise .25s ease both;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.modal-head h2 {
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  cursor: pointer;
+  color: var(--text);
+}
+
+.modal-card .alert {
+  margin-bottom: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.edit-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.pw-row {
+  display: flex;
+  gap: 8px;
+}
+
+.pw-row input {
+  flex: 1;
+}
+
+#pwBox .sub {
+  margin-bottom: 14px;
+}
+
+#pwBox {
+  gap: 4px;
+}
+
+@media (max-width: 800px) {
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-right .btn-outline {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .bar-row {
+    grid-template-columns: 90px 1fr 64px;
+  }
+
+  .edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activity li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .toolbar-actions .count {
+    width: 100%;
+  }
+}
+
+.admin-right .who {
+  align-self: center;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+@media (max-width: 800px) {
+  .admin-right .who {
+    display: none;
+  }
+}
+
+/* ইমেইল ট্যাব */
+.recipient-box {
+  margin-top: 14px;
+  background: var(--primary-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: .94rem;
+}
+
+.recipient-box .warn-line {
+  margin-top: 6px;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: .86rem;
+}
+
+.recipient-box .sample-line {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: .84rem;
+  word-break: break-word;
+}
+
+textarea {
+  width: 100%;
+  background: var(--field);
+  color: var(--text);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: .94rem;
+  resize: vertical;
+}
+
+textarea:focus {
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--primary-soft);
+  outline: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  border-radius: 99px;
+  padding: 2px 12px;
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: #f8e6b8;
+}
+
+.progress-wrap .track {
+  height: 10px;
+}
+
+#mailForm {
+  gap: 16px;
+}
+
+/* ---------------- সব তথ্য দেখান ---------------- */
+
+.admin-table .extra {
+  display: none;
+}
+
+.admin-table.show-all .extra {
+  display: table-cell;
+}
+
+.admin-table.show-all {
+  min-width: 1560px;
+}
+
+.inline-check {
+  margin: 0 8px 0 0;
+}
+
+.copy-btn {
+  margin-left: 8px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--primary-dark);
+  border-radius: 6px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: .76rem;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: var(--primary-soft);
+}
+
+/* ---------------- প্রিন্ট: শুধু প্রতিযোগীর পপআপ ছাপা হবে ---------------- */
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .modal,
+  .modal-card,
+  .modal-card * {
+    visibility: visible;
+  }
+
+  .modal {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .modal-card {
+    border: 0;
+    max-width: none;
+    animation: none;
+  }
+
+  .modal-close,
+  .modal-actions,
+  .copy-btn,
+  #modalAlert {
+    display: none !important;
+  }
+}
