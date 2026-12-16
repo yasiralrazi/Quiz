@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- সার্চ ইঞ্জিন যেন এই পেজ না দেখায় -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>অ্যাডমিন প্যানেল - সিরাত কুইজ অলিম্পিয়াড</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="stylesheet" href="CSS/auth.css">
+  <link rel="stylesheet" href="CSS/admin.css">
+</head>
+<body>
+
+  <!-- ===== উপরের বার ===== -->
+  <header class="site-header">
+    <div class="header-in">
+      <span class="logo">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>অ্যাডমিন প্যানেল</span>
+      </span>
+
+      <div class="admin-right" id="adminRight" hidden>
+        <span class="who" id="whoText"></span>
+        <a class="btn btn-outline btn-small" href="index.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> সাইট দেখুন</a>
+        <button class="btn btn-small" id="logoutBtn" type="button"><i class="fa-solid fa-right-from-bracket"></i> লগআউট</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+
+    <!-- ===== অ্যাডমিন লগইন ===== -->
+    <section id="loginView" class="admin-login">
+      <div class="auth-card">
+        <h1>অ্যাডমিন লগইন</h1>
+        <p class="sub">শুধু অনুমোদিত ব্যক্তির জন্য।</p>
+
+        <form id="adminLoginForm" novalidate>
+          <div class="alert" id="adAlert" role="alert"></div>
+
+          <div>
+            <label for="adUser">ইউজারনেম</label>
+            <input id="adUser" autocomplete="username" autocapitalize="none">
+          </div>
+
+          <div>
+            <label for="adPass">পাসওয়ার্ড</label>
+            <div class="pw">
+              <input id="adPass" type="password" autocomplete="current-password">
+              <button type="button" id="adEye" aria-label="পাসওয়ার্ড দেখুন"><i class="fa-solid fa-eye"></i></button>
+            </div>
+          </div>
+
+          <button class="btn" id="adLoginBtn" type="submit">লগইন</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== মূল প্যানেল (লগইনের পর দেখা যাবে) ===== -->
+    <section id="appView" hidden>
+
+      <!-- ট্যাব বাটন -->
+      <nav class="tabs-bar" aria-label="প্যানেলের অংশ">
+        <button type="button" class="tab-btn on" data-tab="overview"><i class="fa-solid fa-chart-column"></i> ওভারভিউ</button>
+        <button type="button" class="tab-btn" data-tab="people"><i class="fa-solid fa-users"></i> প্রতিযোগী</button>
+        <button type="button" class="tab-btn" data-tab="mail"><i class="fa-regular fa-envelope"></i> ইমেইল</button>
+        <button type="button" class="tab-btn" data-tab="admins" id="tabAdminsBtn" hidden><i class="fa-solid fa-user-shield"></i> অ্যাডমিন</button>
+        <button type="button" class="tab-btn" data-tab="settings"><i class="fa-solid fa-sliders"></i> সেটিংস</button>
+      </nav>
+
+      <!-- ---------- ১. ওভারভিউ ---------- -->
+      <div id="tab-overview" class="tab-panel">
+
+        <div class="stat-grid" id="statCards"></div>
+
+        <div class="chart-grid">
+          <div class="card wide">
+            <h3><i class="fa-solid fa-calendar-days"></i> শেষ ৭ দিনের রেজিস্ট্রেশন</h3>
+            <div class="daily" id="dailyChart"></div>
+          </div>
+
+          <div class="card">
+            <h3><i class="fa-solid fa-layer-group"></i> ক্যাটাগরি অনুযায়ী</h3>
+            <div class="bars" id="categoryBars"></div>
+          </div>
+
+          <div class="card">
+            <h3><i class="fa-solid fa-venus-mars"></i> লিঙ্গ অনুযায়ী</h3>
+            <div class="bars" id="genderBars"></div>
+          </div>
+
+          <div class="card">
+            <h3><i class="fa-solid fa-graduation-cap"></i> শ্রেণি অনুযায়ী</h3>
+            <div class="bars" id="classBars"></div>
+          </div>
+
+          <div class="card">
+            <h3><i class="fa-solid fa-map-location-dot"></i> বিভাগ অনুযায়ী</h3>
+            <div class="bars" id="divisionBars"></div>
+          </div>
+
+          <div class="card">
+            <h3><i class="fa-solid fa-school"></i> শীর্ষ ৫ প্রতিষ্ঠান</h3>
+            <div class="bars" id="instBars"></div>
+          </div>
+
+          <div class="card" id="mailCard">
+            <h3><i class="fa-regular fa-envelope"></i> ওয়েলকাম মেইল</h3>
+            <div class="bars" id="mailBars"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- ২. প্রতিযোগী ---------- -->
+      <div id="tab-people" class="tab-panel" hidden>
+
+        <div class="card">
+          <div class="toolbar">
+            <div class="tool-search">
+              <label for="fSearch">খুঁজুন</label>
+              <input id="fSearch" placeholder="নাম, আইডি, মোবাইল, ইমেইল বা প্রতিষ্ঠান (শর্টকাট: / চাপুন)">
+            </div>
+
+            <div>
+              <label for="fCategory">ক্যাটাগরি</label>
+              <select id="fCategory">
+                <option value="">সব</option>
+                <option value="Primary">Primary</option>
+                <option value="Junior">Junior</option>
+                <option value="Secondary">Secondary</option>
+                <option value="Higher Secondary">Higher Secondary</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="fClass">শ্রেণি</label>
+              <select id="fClass">
+                <option value="">সব</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="fGender">লিঙ্গ</label>
+              <select id="fGender">
+                <option value="">সব</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="fDivision">বিভাগ</label>
+              <select id="fDivision">
+                <option value="">সব</option>
+              </select>
+            </div>
+
+            <div id="fMailBox">
+              <label for="fMail">মেইল</label>
+              <select id="fMail">
+                <option value="">সব</option>
+                <option value="sent">পাঠানো হয়েছে</option>
+                <option value="pending">অপেক্ষমাণ</option>
+                <option value="failed">ব্যর্থ</option>
+                <option value="skipped">বাদ</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="fSort">সাজান</label>
+              <select id="fSort">
+                <option value="newest">নতুন আগে</option>
+                <option value="oldest">পুরনো আগে</option>
+                <option value="name">নাম (A-Z)</option>
+                <option value="class">শ্রেণি</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toolbar-actions">
+            <span class="count" id="peopleCount"></span>
+            <label class="check inline-check" for="autoRefresh"><input type="checkbox" id="autoRefresh"> স্বয়ংক্রিয় রিফ্রেশ</label>
+            <label class="check inline-check" for="allCols"><input type="checkbox" id="allCols"> সব তথ্য দেখান</label>
+            <button class="btn btn-outline btn-small" id="clearBtn" type="button"><i class="fa-solid fa-filter-circle-xmark"></i> ফিল্টার মুছুন</button>
+            <button class="btn btn-outline btn-small" id="refreshBtn" type="button"><i class="fa-solid fa-rotate"></i> রিফ্রেশ</button>
+            <button class="btn btn-small" id="exportBtn" type="button"><i class="fa-solid fa-file-csv"></i> CSV ডাউনলোড</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>আইডি</th>
+                <th>নাম</th>
+                <th>প্রতিষ্ঠান</th>
+                <th>শ্রেণি</th>
+                <th>মোবাইল</th>
+                <th>বিভাগ</th>
+                <th>রেজিস্ট্রেশন</th>
+                <th>মেইল</th>
+                <th class="extra">ইমেইল</th>
+                <th class="extra">ক্যাটাগরি</th>
+                <th class="extra">লিঙ্গ</th>
+                <th class="extra">জন্ম তারিখ</th>
+                <th class="extra">জেলা</th>
+                <th class="extra">উপজেলা</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="peopleBody"></tbody>
+          </table>
+        </div>
+
+        <div class="pager">
+          <button class="btn btn-outline btn-small" id="prevBtn" type="button"><i class="fa-solid fa-chevron-left"></i> আগের</button>
+          <span id="pageInfo"></span>
+          <button class="btn btn-outline btn-small" id="nextBtn" type="button">পরের <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <!-- ---------- ইমেইল নিয়ন্ত্রণ ---------- -->
+      <div id="tab-mail" class="tab-panel" hidden>
+
+        <div class="card">
+          <h3><i class="fa-solid fa-users-viewfinder"></i> ১. কাদের পাঠাবেন</h3>
+          <p class="sub">সব ঘর "সব" রাখলে সব প্রতিযোগী পাবে। ফিল্টার দিলে শুধু সেই গ্রুপ পাবে।</p>
+
+          <div class="toolbar">
+            <div>
+              <label for="mCategory">ক্যাটাগরি</label>
+              <select id="mCategory">
+                <option value="">সব</option>
+                <option value="Primary">Primary</option>
+                <option value="Junior">Junior</option>
+                <option value="Secondary">Secondary</option>
+                <option value="Higher Secondary">Higher Secondary</option>
+              </select>
+            </div>
+            <div>
+              <label for="mClass">শ্রেণি</label>
+              <select id="mClass"><option value="">সব</option></select>
+            </div>
+            <div>
+              <label for="mGender">লিঙ্গ</label>
+              <select id="mGender">
+                <option value="">সব</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="mDivision">বিভাগ</label>
+              <select id="mDivision"><option value="">সব</option></select>
+            </div>
+          </div>
+
+          <div class="recipient-box" id="recipientBox">গণনা হচ্ছে…</div>
+        </div>
+
+        <div class="card">
+          <h3><i class="fa-solid fa-pen-to-square"></i> ২. ইমেইল লিখুন</h3>
+
+          <div class="alert" id="mailAlert" role="status"></div>
+
+          <form id="mailForm" novalidate>
+            <div>
+              <label for="mSubject">বিষয় (Subject)</label>
+              <input id="mSubject" maxlength="150" placeholder="যেমন: পরীক্ষার নোটিশ">
+            </div>
+
+            <div>
+              <label for="mBody">লেখা</label>
+              <textarea id="mBody" rows="9" maxlength="5000" placeholder="আসসালামু আলাইকুম {{name}},&#10;..."></textarea>
+              <div class="chips" id="chips">
+                <span class="hint">প্রতিজনের তথ্য বসাতে ক্লিক করুন:</span>
+                <button type="button" class="chip" data-ph="{{name}}">নাম</button>
+                <button type="button" class="chip" data-ph="{{candidateId}}">ক্যান্ডিডেট আইডি</button>
+                <button type="button" class="chip" data-ph="{{class}}">শ্রেণি</button>
+                <button type="button" class="chip" data-ph="{{institute}}">প্রতিষ্ঠান</button>
+              </div>
+              <div class="hint" id="bodyCount">০ / ৫০০০ অক্ষর</div>
+            </div>
+
+            <div class="progress-wrap" id="mailProgress" hidden>
+              <div class="track"><div class="fill" id="mailFill"></div></div>
+              <div class="hint" id="mailProgressText"></div>
+            </div>
+
+            <div class="modal-actions" style="margin-top:0">
+              <button class="btn btn-outline btn-small" id="mTestBtn" type="button"><i class="fa-regular fa-paper-plane"></i> নিজেকে পরীক্ষামূলক পাঠান</button>
+              <button class="btn btn-small" id="mSendBtn" type="submit"><i class="fa-solid fa-paper-plane"></i> সবাইকে পাঠান</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ---------- অ্যাডমিন ব্যবস্থাপনা (শুধু মূল অ্যাডমিন) ---------- -->
+      <div id="tab-admins" class="tab-panel" hidden>
+
+        <div class="alert" id="adminsAlert" role="status"></div>
+
+        <div class="table-wrap">
+          <table class="admin-table" style="min-width:760px">
+            <thead>
+              <tr>
+                <th>ইউজারনেম</th>
+                <th>নাম</th>
+                <th>ইমেইল</th>
+                <th>ভূমিকা</th>
+                <th>অবস্থা</th>
+                <th>শেষ লগইন</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="adminsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3><i class="fa-solid fa-user-plus"></i> নতুন অ্যাডমিন যোগ করুন</h3>
+          <form id="addAdminForm" class="edit-grid" novalidate>
+            <div>
+              <label for="aUser">ইউজারনেম</label>
+              <input id="aUser" autocapitalize="none" placeholder="ছোট হাতের ইংরেজি, সংখ্যা, _ বা .">
+            </div>
+            <div>
+              <label for="aName">পুরো নাম</label>
+              <input id="aName">
+            </div>
+            <div>
+              <label for="aEmail">ইমেইল (ঐচ্ছিক)</label>
+              <input id="aEmail" type="email">
+            </div>
+            <div>
+              <label for="aRole">ভূমিকা</label>
+              <select id="aRole">
+                <option value="admin">সাধারণ অ্যাডমিন</option>
+                <option value="owner">মূল অ্যাডমিন (অ্যাডমিন যোগ/বন্ধ করতে পারবে)</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="aPass">পাসওয়ার্ড</label>
+              <div class="pw-row">
+                <input id="aPass" autocomplete="off" placeholder="১০+ অক্ষর, বড়-ছোট হাতের অক্ষর ও সংখ্যা">
+                <button class="btn btn-outline btn-small" id="aGenBtn" type="button">তৈরি করুন</button>
+              </div>
+            </div>
+            <div class="full">
+              <button class="btn btn-small" id="addAdminBtn" type="submit">অ্যাডমিন যোগ করুন</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ---------- ৩. সেটিংস ---------- -->
+      <div id="tab-settings" class="tab-panel" hidden>
+
+        <div class="card">
+          <h3><i class="fa-solid fa-door-open"></i> রেজিস্ট্রেশন নিয়ন্ত্রণ</h3>
+
+          <form id="settingsForm" novalidate>
+            <div class="alert" id="settingsAlert" role="status"></div>
+
+            <label class="switch-row" for="regOpen">
+              <span>
+                <strong>রেজিস্ট্রেশন চালু</strong><br>
+                <small>বন্ধ করলে নতুন কেউ রেজিস্ট্রেশন করতে পারবে না। যারা আগেই করেছে তারা লগইন করতে পারবে।</small>
+              </span>
+              <input type="checkbox" id="regOpen" class="switch">
+            </label>
+
+            <div>
+              <label for="regDeadline">শেষ তারিখ (ঐচ্ছিক)</label>
+              <input id="regDeadline" type="date">
+              <div class="hint">এই তারিখের পর রেজিস্ট্রেশন নিজে থেকে বন্ধ হয়ে যাবে। ফাঁকা রাখলে কোনো শেষ তারিখ থাকবে না।</div>
+            </div>
+
+            <div>
+              <label for="regMessage">বন্ধ থাকলে যে বার্তা দেখাবে (ঐচ্ছিক)</label>
+              <input id="regMessage" maxlength="200" placeholder="যেমন: রেজিস্ট্রেশন শেষ হয়েছে। ধন্যবাদ।">
+            </div>
+
+            <button class="btn" id="saveSettingsBtn" type="submit">সেভ করুন</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3><i class="fa-solid fa-lock"></i> আমার পাসওয়ার্ড বদলান</h3>
+          <form id="myPwForm" novalidate style="max-width:560px">
+            <div class="alert" id="myPwAlert" role="status"></div>
+            <div>
+              <label for="oldPw">পুরনো পাসওয়ার্ড</label>
+              <input id="oldPw" type="password" autocomplete="current-password">
+            </div>
+            <div>
+              <label for="newPw1">নতুন পাসওয়ার্ড</label>
+              <input id="newPw1" type="password" autocomplete="new-password" placeholder="১০+ অক্ষর, বড়-ছোট হাতের অক্ষর ও সংখ্যা">
+            </div>
+            <div>
+              <label for="newPw2">নতুন পাসওয়ার্ড আবার</label>
+              <input id="newPw2" type="password" autocomplete="new-password">
+            </div>
+            <button class="btn btn-small" id="myPwBtn" type="submit">পাসওয়ার্ড বদলান</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> অ্যাডমিনের সাম্প্রতিক কাজ</h3>
+            <button class="btn btn-outline btn-small" id="refreshActivityBtn" type="button"><i class="fa-solid fa-rotate"></i></button>
+          </div>
+          <ul class="activity" id="activityList"></ul>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ===== প্রতিযোগীর বিস্তারিত (পপআপ) ===== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">প্রতিযোগী</h2>
+        <button type="button" class="modal-close" id="modalClose" aria-label="বন্ধ করুন"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="alert" id="modalAlert" role="alert"></div>
+
+      <!-- দেখার অংশ -->
+      <div id="viewBox">
+        <dl class="info" id="detailList"></dl>
+
+        <div class="modal-actions">
+          <button class="btn btn-small" id="editBtn" type="button"><i class="fa-solid fa-pen"></i> সম্পাদনা</button>
+          <button class="btn btn-outline btn-small" id="pwBtn" type="button"><i class="fa-solid fa-key"></i> পাসওয়ার্ড রিসেট</button>
+          <button class="btn btn-outline btn-small" id="printBtn" type="button"><i class="fa-solid fa-print"></i> প্রিন্ট</button>
+          <button class="btn btn-outline btn-small" id="resendBtn" type="button"><i class="fa-regular fa-paper-plane"></i> মেইল আবার পাঠান</button>
+          <button class="btn btn-danger btn-small" id="deleteBtn" type="button"><i class="fa-solid fa-trash"></i> মুছুন</button>
+        </div>
+      </div>
+
+      <!-- সম্পাদনার অংশ -->
+      <form id="editBox" class="edit-grid" novalidate hidden>
+        <div>
+          <label for="eName">নাম</label>
+          <input id="eName">
+        </div>
+        <div>
+          <label for="eInst">প্রতিষ্ঠান</label>
+          <input id="eInst">
+        </div>
+        <div>
+          <label for="eEmail">ইমেইল</label>
+          <input id="eEmail" type="email">
+        </div>
+        <div>
+          <label for="eMobile">মোবাইল</label>
+          <input id="eMobile" inputmode="numeric" maxlength="11">
+        </div>
+        <div>
+          <label for="eCls">শ্রেণি</label>
+          <select id="eCls"></select>
+        </div>
+        <div>
+          <label for="eGender">লিঙ্গ</label>
+          <select id="eGender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="eDob">জন্ম তারিখ</label>
+          <input id="eDob" type="date">
+        </div>
+        <div>
+          <label for="eDivision">বিভাগ</label>
+          <input id="eDivision">
+        </div>
+        <div>
+          <label for="eDistrict">জেলা</label>
+          <input id="eDistrict">
+        </div>
+        <div>
+          <label for="eUpazila">উপজেলা</label>
+          <input id="eUpazila">
+        </div>
+
+        <div class="full hint">ক্যাটাগরি শ্রেণি থেকে নিজে ঠিক হবে। ক্যান্ডিডেট আইডি বদলানো যায় না।</div>
+
+        <div class="full modal-actions">
+          <button class="btn btn-small" id="saveEditBtn" type="submit">সেভ করুন</button>
+          <button class="btn btn-outline btn-small" id="cancelEditBtn" type="button">বাতিল</button>
+        </div>
+      </form>
+
+      <!-- পাসওয়ার্ড রিসেটের অংশ -->
+      <form id="pwBox" novalidate hidden>
+        <p class="sub">এই প্রতিযোগীর জন্য নতুন পাসওয়ার্ড দিন। তার আগের সব লগইন বাতিল হয়ে যাবে। পাসওয়ার্ডটি তাকে আপনি নিজে জানিয়ে দিন।</p>
+
+        <div>
+          <label for="newPass">নতুন পাসওয়ার্ড</label>
+          <div class="pw-row">
+            <input id="newPass" autocomplete="off" placeholder="৮+ অক্ষর, বড়-ছোট হাতের অক্ষর ও সংখ্যা">
+            <button class="btn btn-outline btn-small" id="genPassBtn" type="button">তৈরি করুন</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-small" id="savePwBtn" type="submit">রিসেট করুন</button>
+          <button class="btn btn-outline btn-small" id="cancelPwBtn" type="button">বাতিল</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
