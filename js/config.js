@@ -8,7 +8,7 @@
    উদাহরণ: var SCRIPT_URL = "https://script.google.com/macros/s/AKfycb.../exec";
    ========================================================= */
 
-var SCRIPT_URL = "";
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyprAYmq5Lv-JKDiJgNl5SKzQylkTYrRxMOXIGmz_fOGWxeTBHhM44ptzzM4qC1MuHS/exec";
 
 /* ---------------------------------------------------------
    callServer - সার্ভারে তথ্য পাঠানোর সহজ ফাংশন
